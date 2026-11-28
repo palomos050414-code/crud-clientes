@@ -1,0 +1,14 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno (nunca subir secretos a Git)
+.env
+
+# Archivos de la base de datos SQLite
+*.db
+*.db-wal
+*.db-shm
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db

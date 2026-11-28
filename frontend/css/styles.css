@@ -1,0 +1,283 @@
+/* ============================================================
+   Estilos del CRUD de Clientes
+   Diseño limpio, con tarjetas y responsive (móvil primero)
+   ============================================================ */
+
+/* Variables de color y medida: si quieres cambiar el tema,
+   solo editas estos valores en un lugar. */
+:root {
+  --color-primario: #2563eb;
+  --color-primario-oscuro: #1d4ed8;
+  --color-peligro: #dc2626;
+  --color-exito-fondo: #dcfce7;
+  --color-exito-texto: #166534;
+  --color-error-fondo: #fee2e2;
+  --color-error-texto: #991b1b;
+  --color-texto: #1f2937;
+  --color-texto-suave: #6b7280;
+  --color-borde: #e5e7eb;
+  --color-fondo: #f3f4f6;
+  --radio: 10px;
+  --sombra: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.6;
+}
+
+/* ---------- Encabezado ---------- */
+.encabezado {
+  background: linear-gradient(135deg, var(--color-primario), var(--color-primario-oscuro));
+  color: #ffffff;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.encabezado p {
+  opacity: 0.9;
+  font-size: 0.95rem;
+}
+
+/* ---------- Contenedor principal ---------- */
+.contenedor {
+  max-width: 960px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+/* ---------- Tarjetas (secciones) ---------- */
+.tarjeta {
+  background: #ffffff;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.tarjeta h2 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--color-borde);
+}
+
+/* ---------- Mensajes de éxito/error ---------- */
+.mensajes {
+  margin-bottom: 1rem;
+}
+
+.mensaje {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radio);
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+  animation: aparecer 0.25s ease-out;
+}
+
+.mensaje.exito {
+  background-color: var(--color-exito-fondo);
+  color: var(--color-exito-texto);
+  border: 1px solid #86efac;
+}
+
+.mensaje.error {
+  background-color: var(--color-error-fondo);
+  color: var(--color-error-texto);
+  border: 1px solid #fca5a5;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Formulario ---------- */
+.campo {
+  margin-bottom: 1rem;
+}
+
+.campo label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+}
+
+.obligatorio {
+  color: var(--color-peligro);
+}
+
+.campo input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.campo input:focus {
+  outline: none;
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Campo marcado como inválido por la validación */
+.campo input.invalido {
+  border-color: var(--color-peligro);
+}
+
+/* ---------- Botones ---------- */
+.botones {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.boton {
+  padding: 0.6rem 1.25rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.1s;
+}
+
+.boton:active {
+  transform: scale(0.97);
+}
+
+.boton-primario {
+  background-color: var(--color-primario);
+  color: #ffffff;
+}
+
+.boton-primario:hover {
+  background-color: var(--color-primario-oscuro);
+}
+
+.boton-secundario {
+  background-color: #e5e7eb;
+  color: var(--color-texto);
+}
+
+.boton-secundario:hover {
+  background-color: #d1d5db;
+}
+
+/* Botones pequeños de la tabla */
+.boton-editar,
+.boton-eliminar {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.8rem;
+  border-radius: 5px;
+}
+
+.boton-editar {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.boton-editar:hover {
+  background-color: #fde68a;
+}
+
+.boton-eliminar {
+  background-color: var(--color-error-fondo);
+  color: var(--color-error-texto);
+}
+
+.boton-eliminar:hover {
+  background-color: #fecaca;
+}
+
+.boton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- Tabla ---------- */
+.contador {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--color-texto-suave);
+}
+
+.tabla-envoltura {
+  overflow-x: auto; /* scroll horizontal en pantallas pequeñas */
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.tabla th,
+.tabla td {
+  padding: 0.7rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla th {
+  background-color: #f9fafb;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-texto-suave);
+}
+
+.tabla tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+.tabla td.vacio {
+  text-align: center;
+  color: var(--color-texto-suave);
+  padding: 1.5rem;
+}
+
+.acciones {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+/* ---------- Utilidades ---------- */
+.oculto {
+  display: none !important;
+}
+
+/* ---------- Pie de página ---------- */
+.pie {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--color-texto-suave);
+  font-size: 0.85rem;
+}
+
+/* ============================================================
+   Responsive: en pantallas grandes el encabezado crece.
+   En móviles todo ya se apila en una columna (móvil primero).
+   ============================================================ */
+@media (min-width: 768px) {
+  .encabezado {
+    padding: 2.5rem 1rem;
+  }
+
+  .encabezado h1 {
+    font-size: 2rem;
+  }
+}

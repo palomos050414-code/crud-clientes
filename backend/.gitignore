@@ -1,0 +1,10 @@
+# Dependencias instaladas por npm
+node_modules/
+
+# Variables de entorno: NUNCA se suben a Git
+.env
+
+# El archivo de la base de datos (se crea/regenera en cada máquina)
+database/*.db
+database/*.db-wal
+database/*.db-shm
