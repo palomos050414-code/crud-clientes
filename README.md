@@ -24,10 +24,11 @@ crud-clientes/
 │   │   └── server.js                 # Arranque del servidor
 │   ├── .env.example                  # Plantilla de variables de entorno
 │   └── package.json
-└── frontend/                         # Página web (HTML + CSS + JS puro)
-    ├── css/styles.css
-    ├── js/app.js
-    └── index.html
+├── frontend/                         # Página web (HTML + CSS + JS puro)
+│   ├── css/styles.css
+│   ├── js/app.js
+│   └── index.html
+└── iniciar-app.bat                   # Lanzador para Windows (doble clic)
 ```
 
 ## Endpoints de la API
@@ -42,11 +43,33 @@ crud-clientes/
 
 ## Cómo ejecutar
 
-### Requisitos
+### 🚀 Forma rápida (Windows): doble clic en `iniciar-app.bat`
+
+1. Clona/descarga este repositorio en tu PC.
+2. **Solo la primera vez:** instala las dependencias del backend:
+   ```bash
+   cd backend
+   npm install
+   copy .env.example .env
+   ```
+3. **Doble clic en `iniciar-app.bat`** (está en la raíz del proyecto).
+
+El lanzador hace todo automáticamente:
+
+- Libera los puertos 3000 y 5500 si quedaron procesos colgados de una sesión anterior.
+- Abre **2 ventanas negras**: la API (`http://localhost:3000`) y el frontend (`http://127.0.0.1:5500`).
+- Espera 5 segundos y abre el navegador con la aplicación en **http://127.0.0.1:5500**.
+
+> ⚠️ **Deja las 2 ventanas negras abiertas** mientras usas la app; para apagar todo, ciérralas.
+> Si el navegador se adelanta y muestra un error, espera 5 segundos y presiona **F5**.
+
+### Forma manual
+
+#### Requisitos
 
 - Node.js 18 o superior (<https://nodejs.org>)
 
-### Backend
+#### Backend
 
 ```bash
 cd backend
@@ -57,7 +80,7 @@ npm run dev            # servidor con reinicio automático en http://localhost:3
 
 La base de datos `database/clientes.db` se crea automáticamente en el primer arranque, con la tabla y 3 clientes de ejemplo.
 
-### Frontend
+#### Frontend
 
 Abre la carpeta del proyecto en VS Code e instala la extensión **Live Server**. Luego haz clic derecho sobre `frontend/index.html` → *Open with Live Server* (se abrirá en `http://127.0.0.1:5500`).
 
